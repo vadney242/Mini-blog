@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Le Carnet — Mini-Blog</title>
+
+  <!-- Feuille de style externe -->
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header>
+  <h1>Le Carnet</h1>
+  <p>Mini-Blog — Exercice Développement Web</p>
+  <div class="date-strip" id="dateStrip"></div>
+</header>
+
+<!-- ═══════════ LAYOUT ═══════════ -->
+<div class="container">
+
+  <!-- ── FEED ARTICLES ── -->
+  <main>
+    <div class="feed-header">
+      <h2>Articles</h2>
+      <span class="count" id="articleCount">0 article(s)</span>
+    </div>
+
+    <!-- Barre de chargement (visible pendant les requêtes) -->
+    <div id="loading" class="loading-line" style="display:none; overflow:hidden; margin-bottom:1rem;"></div>
+
+    <!-- Liste des articles injectée par script.js -->
+    <div id="feed"></div>
+  </main>
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+
+    <!-- Formulaire de création -->
+    <div class="form-box">
+      <div class="form-box-header">
+        Nouvel Article
+        <span>fetch / POST → /api/articles</span>
+      </div>
+      <div class="form-inner">
+        <div class="field">
+          <label for="titre">Titre</label>
+          <input type="text" id="titre" placeholder="Titre de l'article…" autocomplete="off"/>
+        </div>
+        <div class="field">
+          <label for="auteur">Auteur</label>
+          <input type="text" id="auteur" placeholder="Votre nom…" autocomplete="off"/>
+        </div>
+        <div class="field">
+          <label for="contenu">Contenu</label>
+          <textarea id="contenu" placeholder="Rédigez votre article ici…"></textarea>
+        </div>
+        <button class="btn-submit" id="btnPublier" onclick="publierArticle()">
+          ✦ Publier l'article
+        </button>
+      </div>
+    </div>
+
+    <!-- Journal des requêtes HTTP -->
+    <div class="info-box">
+      <div class="info-box-header">📡 Journal des requêtes HTTP</div>
+      <div id="networkLog"></div>
+    </div>
+
+  </aside>
+</div>
+
+<!-- Conteneur des notifications toast -->
+<div id="notifContainer"></div>
+
+<!-- Script JavaScript externe (chargé en dernier pour accéder au DOM) -->
+<script src="script.js"></script>
+
+</body>
+</html>
